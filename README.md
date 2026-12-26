@@ -1,29 +1,50 @@
-# Chancay y las elecciones peruanas de 2026: análisis de la conversación digital
+# 🌊 Chancay y las elecciones peruanas de 2026: análisis de la conversación digital
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-base_de_datos-003B57?logo=sqlite&logoColor=white)
+![Interacciones](https://img.shields.io/badge/Interacciones-4780-2E7D32)
+![Actores](https://img.shields.io/badge/Actores-4537-EF6C00)
+![Corte](https://img.shields.io/badge/Corte-10_junio_2026-6A1B9A)
 
 Sistema de recolección y análisis de conversación digital para estudiar posibles indicios de **manipulación e interferencia informativa extranjera** (FIMI, *Foreign Information Manipulation and Interference*) en torno a la segunda vuelta de las elecciones peruanas de 2026 y al control del megapuerto de Chancay.
 
 El proyecto reúne datos públicos de Twitter/X, YouTube, TikTok y medios de noticias, los integra en una base SQLite y aplica modelos de postura, coordinación, redes y narrativas. El resultado es un puntaje por actor, reportes en Excel, notebooks y mapas de red.
 
+> [!IMPORTANT]
 > **Alcance:** los puntajes son indicadores para priorizar una revisión humana. No prueban por sí solos que una cuenta sea falsa, esté coordinada o actúe para un gobierno.
 
-## Contenido
+## 🧭 Cómo leer este documento
 
-1. [Contexto y objetivo](#1-contexto-y-objetivo)
-2. [Conceptos clave](#2-conceptos-clave)
-3. [Flujo del sistema](#3-flujo-del-sistema)
-4. [Fuentes de datos](#4-fuentes-de-datos)
-5. [Secuencia de los módulos](#5-secuencia-de-los-módulos)
-6. [Cómo se construyó el puntaje FIMI](#6-cómo-se-construyó-el-puntaje-fimi)
-7. [Resultados](#7-resultados)
-8. [Limitaciones](#8-limitaciones)
-9. [Estructura del repositorio](#9-estructura-del-repositorio)
-10. [Instalación](#10-instalación)
-11. [Configuración de credenciales](#11-configuración-de-credenciales)
-12. [Uso](#12-uso)
-13. [Modelo de datos](#13-modelo-de-datos)
-14. [Ética y seguridad](#14-ética-y-seguridad)
+**Si tienes 5 minutos,** lee las secciones marcadas como 🔴 Esencial, empezando por la fórmula y los resultados.
 
-## 1. Contexto y objetivo
+| | Sección | Qué encontrarás | Prioridad |
+|:---:|---|---|---|
+| 🎯 | [1. Contexto y objetivo](#-1-contexto-y-objetivo) | Qué se investiga y por qué | 🟡 Recomendada |
+| 📖 | [2. Conceptos clave](#-2-conceptos-clave) | Vocabulario para entender el resto | 🟡 Recomendada |
+| 🔄 | [3. Flujo del sistema](#-3-flujo-del-sistema) | El sistema en un diagrama | 🟡 Recomendada |
+| 📡 | [4. Fuentes de datos](#-4-fuentes-de-datos) | De dónde salen los datos | 🔵 Consulta |
+| 🧩 | [5. Secuencia de los módulos](#-5-secuencia-de-los-módulos) | Qué hace cada modelo, paso a paso | 🔴 Esencial |
+| 🧮 | [6. Cómo se construyó el puntaje FIMI](#-6-cómo-se-construyó-el-puntaje-fimi) | De dónde sale la fórmula final | 🔴 Esencial |
+| 📊 | [7. Resultados](#-7-resultados) | Qué se encontró | 🔴 Esencial |
+| 🚧 | [8. Limitaciones](#-8-limitaciones) | Qué no se puede concluir | 🔴 Esencial |
+| 📁 | [9. Estructura del repositorio](#-9-estructura-del-repositorio) | Dónde está cada archivo | 🔵 Consulta |
+| 💻 | [10. Instalación](#-10-instalación) | Preparar el equipo | 🔵 Consulta |
+| 🔑 | [11. Configuración de credenciales](#-11-configuración-de-credenciales) | Configurar las claves | 🔵 Consulta |
+| 🚀 | [12. Uso](#-12-uso) | Ejecutar el proyecto | 🔵 Consulta |
+| 💾 | [13. Modelo de datos](#-13-modelo-de-datos) | Cómo se organiza la base | 🔵 Consulta |
+| 🔒 | [14. Ética y seguridad](#-14-ética-y-seguridad) | Uso responsable | 🔵 Consulta |
+
+**Significado de los recuadros de color:**
+
+| Recuadro en GitHub | Qué contiene |
+|---|---|
+| 🟣 **Important** (importante) | Ideas que debes recordar |
+| 🟢 **Tip** (consejo) | Ejemplos resueltos |
+| 🔵 **Note** (nota) | Aclaraciones |
+| 🟡 **Warning** (advertencia) | Supuestos que pueden llevar a una mala lectura |
+| 🔴 **Caution** (precaución) | Errores graves de interpretación o de seguridad |
+
+## 🎯 1. Contexto y objetivo
 
 El megapuerto de Chancay, operado por la empresa china COSCO, es un punto estratégico en la competencia entre China y Estados Unidos. La investigación examina si esa disputa se refleja en la conversación digital sobre las elecciones.
 
@@ -37,7 +58,7 @@ El megapuerto de Chancay, operado por la empresa china COSCO, es un punto estrat
 - ¿Qué actores son centrales en la red?
 - ¿Qué otros países aparecen en la conversación?
 
-## 2. Conceptos clave
+## 📖 2. Conceptos clave
 
 | Concepto | Significado en este proyecto |
 |---|---|
@@ -52,7 +73,7 @@ El megapuerto de Chancay, operado por la empresa china COSCO, es un punto estrat
 | **PageRank** | Importancia de un nodo según sus conexiones y la importancia de sus vecinos. |
 | **Intermediación** | Frecuencia con la que un nodo sirve de puente entre otros. |
 
-## 3. Flujo del sistema
+## 🔄 3. Flujo del sistema
 
 ```mermaid
 flowchart LR
@@ -66,9 +87,22 @@ flowchart LR
     H --> I[Narrativas y<br>actores extranjeros]
     I --> J[Puntaje FIMI]
     J --> K[Excel, notebooks<br>y Kumu]
+
+    classDef datos fill:#1565C0,stroke:#0D47A1,color:#FFFFFF
+    classDef proceso fill:#546E7A,stroke:#37474F,color:#FFFFFF
+    classDef modelo fill:#6A1B9A,stroke:#4A148C,color:#FFFFFF
+    classDef puntaje fill:#C62828,stroke:#8E0000,color:#FFFFFF
+    classDef salida fill:#2E7D32,stroke:#1B5E20,color:#FFFFFF
+    class A,C,E datos
+    class B,D proceso
+    class F,G,H,I modelo
+    class J puntaje
+    class K salida
 ```
 
-## 4. Fuentes de datos
+🔵 Datos · ⚫ Procesamiento · 🟣 Modelos · 🔴 Puntaje final · 🟢 Resultados
+
+## 📡 4. Fuentes de datos
 
 | Plataforma | Acceso | Extractor |
 |---|---|---|
@@ -80,7 +114,7 @@ flowchart LR
 
 Los términos de búsqueda y los volúmenes se definen en `config/settings.json`.
 
-## 5. Secuencia de los módulos
+## 🧩 5. Secuencia de los módulos
 
 Cada módulo toma la salida de los anteriores y guarda la suya en la base de datos.
 
@@ -95,13 +129,13 @@ Cada módulo toma la salida de los anteriores y guarda la suya en la base de dat
 | 7 | `mod_narrativas_fimi.py` | ¿Qué temas y países menciona cada actor? | `ana_narrativas_fimi`, `ana_actores_extranjeros`, `ana_actor_local_extranjero` |
 | 8 | `mod_fimi.py` | ¿A qué actores conviene revisar primero? | `ana_metricas_fimi` |
 
-### 5.1 Extracción
+### 📥 5.1 Extracción
 
 1. Lee los términos de búsqueda de `config/settings.json` y las claves de `.env`.
 2. Consulta cada plataforma en modo `historico` o `diario`.
 3. Guarda los registros nuevos. Los identificadores únicos evitan duplicados.
 
-### 5.2 Limpieza y transformación
+### 🧹 5.2 Limpieza y transformación
 
 1. Vacía las tablas `dim_*` y `fact_*`, y las tablas principales de análisis, para recalcularlas.
 2. Pasa los textos a minúsculas y quita tildes y signos.
@@ -117,7 +151,7 @@ Cada módulo toma la salida de los anteriores y guarda la suya en la base de dat
 
 Compartir pesa más que dar *like* porque amplía la difusión.
 
-### 5.3 Postura: `mod_sentimiento.py`
+### 🧲 5.3 Postura: `mod_sentimiento.py`
 
 1. **Relevancia.** Busca palabras temáticas, como *Chancay*, *COSCO* o *China*. Sirven para saber si el texto trata del tema, no para decidir su postura.
 2. **Postura.** Suma los pesos de dos léxicos: favorable a China (*F*) y crítico con China (*C*). Si una palabra se repite *n* veces, su peso se multiplica por `1 + ln(n)`, para que la repetición sume cada vez menos.
@@ -141,17 +175,19 @@ fuerza = \min\left(\frac{F + C}{4},\ 1\right) \qquad confianza = 0.7 \cdot fuerz
 | Postura menor que −0.3 | Pro-EE. UU. |
 | Entre −0.3 y 0.3 | Neutral |
 
-**Ejemplo.** «El puerto es una oportunidad, pero hay riesgo de dependencia».
+> [!TIP]
+> **Ejemplo.** «El puerto es una oportunidad, pero hay riesgo de dependencia».
+>
+> - Favorable: *oportunidad* = 0.60. Crítico: *riesgo* (0.55) + *dependencia* (0.65) = 1.20.
+> - Postura = (0.60 − 1.20) / 1.80 = **−0.33**, es decir, Pro-EE. UU.
+> - Fuerza = 1.80 / 4 = 0.45. Con un compromiso de 0.50, la confianza es 0.7 × 0.45 + 0.3 × 0.50 = **0.465**.
 
-- Favorable: *oportunidad* = 0.60. Crítico: *riesgo* (0.55) + *dependencia* (0.65) = 1.20.
-- Postura = (0.60 − 1.20) / 1.80 = **−0.33**, es decir, Pro-EE. UU.
-- Fuerza = 1.80 / 4 = 0.45. Con un compromiso de 0.50, la confianza es 0.7 × 0.45 + 0.3 × 0.50 = **0.465**.
-
+> [!WARNING]
 > El modelo interpreta la crítica a China como postura pro-EE. UU. Es una simplificación: se puede criticar a China sin apoyar a Estados Unidos.
 
 Un modelo RoBERTa registra además el tono emocional, solo como dato informativo.
 
-### 5.4 Coordinación: `mod_coordinacion.py`
+### 🤝 5.4 Coordinación: `mod_coordinacion.py`
 
 El módulo compara primero el **contenido** y después el **tiempo**. Así detecta mensajes casi copiados aunque se publiquen en fechas distintas.
 
@@ -180,13 +216,14 @@ confianza = (0.60 \cdot similitud + 0.25 \cdot tiempo + 0.15 \cdot compartidos) 
 
 *Compartidos* es el mayor índice de Jaccard entre las URL y los hashtags del grupo. El último factor reduce la confianza cuando hay pocos actores.
 
-**Ejemplo.** Tres actores, similitud 0.85, *Δ* de 30 minutos y compartidos 0.50.
+> [!TIP]
+> **Ejemplo.** Tres actores, similitud 0.85, *Δ* de 30 minutos y compartidos 0.50.
+>
+> - Tiempo = 1 − (30 / 60) × 0.6 = 0.70.
+> - Suma = 0.60 × 0.85 + 0.25 × 0.70 + 0.15 × 0.50 = 0.76.
+> - Confianza = 0.76 × 3/5 = **0.456**.
 
-- Tiempo = 1 − (30 / 60) × 0.6 = 0.70.
-- Suma = 0.60 × 0.85 + 0.25 × 0.70 + 0.15 × 0.50 = 0.76.
-- Confianza = 0.76 × 3/5 = **0.456**.
-
-### 5.5 Red: `mod_red.py`
+### 🔗 5.5 Red: `mod_red.py`
 
 1. Crea un nodo por actor.
 2. Une a dos actores cuando comparten una señal:
@@ -204,9 +241,10 @@ confianza = (0.60 \cdot similitud + 0.25 \cdot tiempo + 0.15 \cdot compartidos) 
 5. Calcula PageRank, centralidad de vector propio, intermediación y comunidades (modularidad voraz).
 6. Asigna un rol: medio, medio estatal extranjero, influenciador, amplificador o ciudadano.
 
-El puntaje final solo usa el **PageRank**. Las demás medidas sirven para explorar la red.
+> [!NOTE]
+> El puntaje final solo usa el **PageRank**. Las demás medidas sirven para explorar la red.
 
-### 5.6 Narrativas y actores extranjeros: `mod_narrativas_fimi.py`
+### 💬 5.6 Narrativas y actores extranjeros: `mod_narrativas_fimi.py`
 
 1. Busca en cada texto las palabras clave de cinco narrativas: Chancay, Soberanía, Inversión, Seguridad y Transparencia. Un mensaje puede pertenecer a varias.
 2. Agrupa los mensajes por actor y narrativa, y calcula su volumen, su postura más frecuente y su polaridad media.
@@ -217,16 +255,17 @@ El puntaje final solo usa el **PageRank**. Las demás medidas sirven para explor
 actividad = 0.45 \cdot relevancia + 0.25 \cdot alineamiento + 0.30 \cdot amplificación
 ```
 
-Este puntaje describe **presencia en la conversación**, no intervención de un país. No forma parte del puntaje FIMI.
+> [!WARNING]
+> Este puntaje describe **presencia en la conversación**, no intervención de un país. No forma parte del puntaje FIMI.
 
-### 5.7 Consolidación: `mod_fimi.py`
+### 🏁 5.7 Consolidación: `mod_fimi.py`
 
 1. Reúne los resultados anteriores de cada actor.
 2. Los convierte en cuatro componentes de 0 a 100.
 3. Aplica la fórmula ponderada y asigna una categoría.
 4. Guarda el puntaje junto con sus componentes, para poder explicar cada resultado.
 
-## 6. Cómo se construyó el puntaje FIMI
+## 🧮 6. Cómo se construyó el puntaje FIMI
 
 ### Paso 1. Elegir las señales
 
@@ -234,40 +273,41 @@ Ninguna señal basta por sí sola: una cuenta puede tener una postura firme, ser
 
 | Componente | Pregunta | Módulo de origen |
 |---|---|---|
-| Postura (*S*) | ¿El actor se inclina de forma sostenida? | `mod_sentimiento.py` |
-| Coordinación (*C*) | ¿Participa en grupos coordinados? | `mod_coordinacion.py` |
-| Influencia (*I*) | ¿Ocupa un lugar central en la red? | `mod_red.py` |
-| Narrativas (*N*) | ¿Sus temas muestran la misma inclinación? | `mod_narrativas_fimi.py` |
+| 🧲 Postura (*S*) | ¿El actor se inclina de forma sostenida? | `mod_sentimiento.py` |
+| 🤝 Coordinación (*C*) | ¿Participa en grupos coordinados? | `mod_coordinacion.py` |
+| 📣 Influencia (*I*) | ¿Ocupa un lugar central en la red? | `mod_red.py` |
+| 💬 Narrativas (*N*) | ¿Sus temas muestran la misma inclinación? | `mod_narrativas_fimi.py` |
 
 ### Paso 2. Llevarlas a la misma escala
 
 Las señales originales tienen unidades distintas, así que cada una se convierte a un valor de 0 a 100.
 
-**Postura.** Es el promedio de la postura de sus mensajes, ponderado por la confianza. Los valores negativos pasan a cero.
+🧲 **Postura.** Es el promedio de la postura de sus mensajes, ponderado por la confianza. Los valores negativos pasan a cero.
 
 ```math
 S = 100 \cdot \max\left(0,\ \frac{\sum postura_i \cdot confianza_i}{\sum confianza_i}\right)
 ```
 
-**Coordinación.** Es la proporción de sus grupos que fueron coordinados, multiplicada por la confianza media de todos sus grupos.
+🤝 **Coordinación.** Es la proporción de sus grupos que fueron coordinados, multiplicada por la confianza media de todos sus grupos.
 
 ```math
 C = 100 \cdot \frac{coordinados}{grupos} \cdot \overline{confianza}
 ```
 
-**Influencia.** Es el percentil de su PageRank. Se usa el percentil porque los valores de PageRank son muy pequeños y desiguales.
+📣 **Influencia.** Es el percentil de su PageRank. Se usa el percentil porque los valores de PageRank son muy pequeños y desiguales.
 
 ```math
 I = 100 \cdot \frac{actores\ con\ menor\ PageRank}{total\ de\ actores - 1}
 ```
 
-**Narrativas.** Es la proporción de sus narrativas con postura pro-China dominante, multiplicada por su polaridad media.
+💬 **Narrativas.** Es la proporción de sus narrativas con postura pro-China dominante, multiplicada por su polaridad media.
 
 ```math
 N = 100 \cdot \frac{narrativas\ pro\ China}{narrativas} \cdot \overline{|polaridad|}
 ```
 
-Cuando no hay evidencia, el componente vale cero. La falta de datos no aumenta el riesgo.
+> [!NOTE]
+> Cuando no hay evidencia, el componente vale cero. La falta de datos no aumenta el riesgo.
 
 ### Paso 3. Asignar los pesos
 
@@ -277,24 +317,26 @@ Cuando no hay evidencia, el componente vale cero. La falta de datos no aumenta e
 
 | Peso | Componente | Razón |
 |---:|---|---|
-| 0.35 | Coordinación | Es la señal más cercana a la definición de FIMI, que se centra en la conducta. |
-| 0.25 | Postura | Indica la dirección del mensaje, pero opinar es legítimo. |
-| 0.20 | Influencia | Indica alcance potencial, no intención. |
-| 0.20 | Narrativas | Aporta contexto, pero depende en parte de la misma postura. |
+| **0.35** | 🤝 **Coordinación** | Es la señal más cercana a la definición de FIMI, que se centra en la conducta. |
+| 0.25 | 🧲 Postura | Indica la dirección del mensaje, pero opinar es legítimo. |
+| 0.20 | 📣 Influencia | Indica alcance potencial, no intención. |
+| 0.20 | 💬 Narrativas | Aporta contexto, pero depende en parte de la misma postura. |
 
 Los pesos suman 1, así que el resultado también queda entre 0 y 100.
 
+> [!NOTE]
 > **Origen de los pesos:** se fijaron por criterio de diseño. No provienen de un entrenamiento ni de una calibración estadística, porque el proyecto no cuenta con casos etiquetados.
 
 ### Paso 4. Definir las categorías
 
 | Puntaje | Categoría |
 |---|---|
-| Más de 70 | Alto |
-| Más de 40 y hasta 70 | Medio |
-| Hasta 40 | Bajo |
+| Más de 70 | 🔴 Alto |
+| Más de 40 y hasta 70 | 🟡 Medio |
+| Hasta 40 | 🟢 Bajo |
 
-Los pesos y los cortes tienen una consecuencia: sin coordinación, el máximo posible es 25 + 20 + 20 = **65**. Ningún actor puede llegar a la categoría alta solo por su postura, sus temas y su influencia.
+> [!IMPORTANT]
+> Los pesos y los cortes tienen una consecuencia: sin coordinación, el máximo posible es 25 + 20 + 20 = **65**. Ningún actor puede llegar a la categoría alta solo por su postura, sus temas y su influencia.
 
 ### Paso 5. Aplicar la fórmula
 
@@ -323,13 +365,14 @@ Se recalculó el puntaje con los mismos datos y otros supuestos:
 - **Los pesos cambian las categorías, pero poco el orden:** entre 38 y 43 de los primeros 43 actores se mantienen.
 - **La dirección de la postura cambia casi todo:** al contar también la postura pro-EE. UU., la categoría media pasa de 43 a 298 actores y solo 2 de los primeros 43 se conservan.
 
+> [!CAUTION]
 > **Asimetría del modelo.** La fórmula actual solo cuenta como riesgo la postura **pro-China**. Un actor pro-EE. UU. puede alcanzar como máximo 55 puntos. Por eso el puntaje **no permite comparar la influencia de ambos países** ni responde por sí solo la pregunta central. Una versión simétrica usaría el valor absoluto de la postura e informaría la dirección por separado.
 
-## 7. Resultados
+## 📊 7. Resultados
 
 Corte del análisis: **10 de junio de 2026**.
 
-### Datos analizados
+### 📦 Datos analizados
 
 | Plataforma | Interacciones |
 |---|---:|
@@ -341,7 +384,7 @@ Corte del análisis: **10 de junio de 2026**.
 
 Estas interacciones corresponden a 4537 actores.
 
-### Postura
+### 🧲 Postura
 
 | Categoría | Interacciones | Porcentaje |
 |---|---:|---:|
@@ -350,7 +393,7 @@ Estas interacciones corresponden a 4537 actores.
 | Pro-EE. UU. | 289 | 6.0 % |
 | Pro-China | 71 | 1.5 % |
 
-### Narrativas
+### 💬 Narrativas
 
 | Narrativa | Publicaciones | Actores |
 |---|---:|---:|
@@ -360,17 +403,18 @@ Estas interacciones corresponden a 4537 actores.
 | Seguridad | 229 | 197 |
 | Transparencia | 63 | 58 |
 
-### Coordinación y puntaje
+### 🤝 Coordinación y puntaje
 
 - De 340 grupos de mensajes similares evaluados, **21 (6.2 %)** cumplieron los criterios de coordinación: 17 por cercanía temporal y 4 por mensajes casi idénticos.
 - **Ningún actor** alcanzó la categoría alta. Hubo 43 en la media y 4494 en la baja. El puntaje máximo fue 64.1 (ver la asimetría descrita en la sección 6).
 - China se menciona en 1058 interacciones de 850 actores; Estados Unidos, en 644 interacciones de 514 actores.
 
-**Lectura:** Chancay es la narrativa más frecuente y la mayor parte del contenido no expresa una postura clara. Hay señales puntuales de coordinación que merecen revisión, pero estos resultados no demuestran una operación de influencia extranjera.
+> [!IMPORTANT]
+> **Lectura:** Chancay es la narrativa más frecuente y la mayor parte del contenido no expresa una postura clara. Hay señales puntuales de coordinación que merecen revisión, pero estos resultados no demuestran una operación de influencia extranjera.
 
-## 8. Limitaciones
+## 🚧 8. Limitaciones
 
-### Del estudio
+### 🔬 Del estudio
 
 - **Selección:** los datos provienen de búsquedas predefinidas, muchas sobre Chancay, China y EE. UU. No representan toda la conversación electoral.
 - **Asimetría:** solo la postura pro-China aumenta el puntaje (ver sección 6).
@@ -384,7 +428,7 @@ Estas interacciones corresponden a 4537 actores.
 - **Reproducibilidad:** los datos originales no se publican y las plataformas cambian, así que una nueva extracción no dará exactamente las mismas cifras.
 - **Notebooks:** algunos textos describen una versión anterior con menos datos y usan un lenguaje más concluyente que la evidencia. Prevalece la lectura de este README.
 
-### Problemas técnicos conocidos
+### 🐞 Problemas técnicos conocidos
 
 - **Rol «medio estatal extranjero»:** busca `rt` dentro de cualquier nombre y produce muchos falsos positivos. No debe usarse sin corregirlo. No afecta el puntaje FIMI.
 - **Conteo de países:** `ana_actores_extranjeros.documentos` suma tablas originales y procesadas, por lo que cuenta dos veces muchas publicaciones. Las cifras de la sección 7 no tienen ese error.
@@ -396,7 +440,7 @@ Estas interacciones corresponden a 4537 actores.
 - `dashboard_4plataformas.py` apunta a `monitoreo.bd`, un archivo que no existe, en lugar de `monitoreo.db`.
 - La interfaz gráfica no ejecuta `mod_fimi.py`. Para obtener el puntaje, usa `FIMI.bat`.
 
-## 9. Estructura del repositorio
+## 📁 9. Estructura del repositorio
 
 ```text
 chancay-elecciones-peru-2026/
@@ -424,7 +468,7 @@ chancay-elecciones-peru-2026/
 
 La base de datos, los reportes, los registros y los resultados se generan en tu equipo (`database/`, `outputs/`, `documento/` y `logs/`). **No se publican** porque contienen información de cuentas de usuarios. Los notebooks se publican sin salidas por la misma razón.
 
-## 10. Instalación
+## 💻 10. Instalación
 
 **Requisitos:** Windows, Python 3.12 y Git.
 
@@ -456,7 +500,7 @@ git config filter.nbclean.clean "python scripts/utils/limpiar_notebook.py"
 git config filter.nbclean.required true
 ```
 
-## 11. Configuración de credenciales
+## 🔑 11. Configuración de credenciales
 
 ```bat
 copy .env.example .env
@@ -474,9 +518,10 @@ Completa en `.env` las claves de los servicios que vayas a usar:
 | `APIFY_TOKEN_TWITTER` | Apify, perfiles de Twitter/X |
 | `APIFY_TOKEN_YOUTUBE` | Apify, YouTube |
 
-El archivo `.env` está excluido de Git. No escribas claves en el código ni en `config/settings.json`.
+> [!CAUTION]
+> El archivo `.env` está excluido de Git. No escribas claves en el código ni en `config/settings.json`.
 
-## 12. Uso
+## 🚀 12. Uso
 
 Ejecuta todos los comandos desde la raíz del proyecto.
 
@@ -517,7 +562,8 @@ python reporte_general.py
 python export_kumu.py
 ```
 
-`mod_red.py` usa la tabla de países mencionados que genera `mod_narrativas_fimi.py`. En la primera ejecución todavía no existe y esa relación se omite. Para incluirla, repite el paso 3 sin volver a ejecutar el paso 2.
+> [!NOTE]
+> `mod_red.py` usa la tabla de países mencionados que genera `mod_narrativas_fimi.py`. En la primera ejecución todavía no existe y esa relación se omite. Para incluirla, repite el paso 3 sin volver a ejecutar el paso 2.
 
 ### Interfaz gráfica
 
@@ -535,7 +581,7 @@ python gui\gui_manager.py
 | `tablero_actividad_extranjera.ipynb` | Presencia por país y comparación 2025-2026 |
 | `Extraccion_Datos_Limpio.ipynb` | Exportación de datos a `documento/` |
 
-## 13. Modelo de datos
+## 💾 13. Modelo de datos
 
 La base `monitoreo.db` organiza la información en cuatro capas:
 
@@ -546,9 +592,9 @@ La base `monitoreo.db` organiza la información en cuatro capas:
 | `fact_*` | Hechos | interacciones y relación actor-narrativa |
 | `ana_*` | Resultados | postura, coordinación, red, narrativas, actores extranjeros y puntaje |
 
-## 14. Ética y seguridad
+## 🔒 14. Ética y seguridad
 
 - Usa los datos solo con fines de investigación y respeta los términos de cada plataforma.
-- No presentes a una persona o cuenta como agente extranjero a partir de su puntaje.
+- **No presentes a una persona o cuenta como agente extranjero a partir de su puntaje.**
 - Anonimiza las cuentas de particulares antes de publicar resultados.
 - Si una clave se publica por error, revócala y genera otra. Borrarla en un commit nuevo no la elimina del historial.
