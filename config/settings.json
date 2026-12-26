@@ -1,0 +1,287 @@
+{
+  "proyecto": "oficial_investigacion_fimi",
+  "descripcion": "Investigación periodística: La batalla internacional por las elecciones peruanas 2026 - Control del megapuerto de Chancay",
+  "objetivo": "Demostrar si EEUU o China tienen influencia en las elecciones de segunda vuelta 2026 en Perú para obtener control del megapuerto de Chancay como punto estratégico",
+
+  
+  
+  "twitter_api": {
+    "descripcion": "Twitter Scraper - ScrapeBadger",
+    "documentacion": "https://scrapebadger.com/dashboard/twitter-scraper",
+    "api_key": "",
+    "api_url": "https://api.scrapebadger.com//v1/web/scrape"
+  },
+
+
+
+  "youtube_api": {
+    "descripcion": "YouTube API v3",
+    "documentacion": "https://developers.google.com/youtube/v3/docs",
+    "api_key": ""
+  },
+
+  "newsapi": {
+    "descripcion": "NewsAPI.org",
+    "documentacion": "https://newsapi.org/docs/endpoints/everything",
+    "api_key": ""
+  },
+
+  "configuracion": {
+    "modo": "hibrido",
+    "descripcion": "Descargar histórico (3 meses) + recolección diaria después",
+    "estrategia": "Búsquedas primarias (frases temáticas específicas) + secundarias (palabras clave amplias)",
+
+    "twitter": {
+      "enabled": true,
+      "descripcion": "Twitter - Fuente primaria de coordinación y amplificación",
+      
+      "busquedas_primarias": {
+        "chancay_geopolitica": [
+          "Chancay megapuerto geopolítica",
+          "Chancay China inversión",
+          "Chancay EEUU seguridad",
+          "puerto Chancay estratégico",
+          "megapuerto Chancay Perú"
+        ],
+        "peru_2026_interferencia": [
+          "Perú 2026 China",
+          "Perú 2026 EEUU",
+          "elecciones Perú segundo vuelta interferencia",
+          "segunda vuelta Perú Trump",
+          "segunda vuelta Perú Xi Jinping",
+          "segunda vuelta Perú China"
+        ],
+        "actores_politicos": [
+          "Keiko Chancay",
+          "Sánchez Chancay",
+          "JP Chancay",
+          "Keiko China",
+          "Sánchez China"
+        ],
+        "framing_ideologico": [
+          "comunismo Perú",
+          "soberanía peruana Chancay",
+          "imperialismo China Perú",
+          "terrorismo Perú 2026",
+          "interferencia electoral Perú",
+          "desinformación Perú 2026"
+        ]
+      },
+      "resultados_por_primaria": 100,
+      "total_primarias": 20,
+      "total_tweets_primarias": 2000,
+      
+      "busquedas_secundarias": [
+        "Chancay",
+        "megapuerto",
+        "geopolítica"
+      ],
+      "resultados_por_secundaria": 20,
+      "total_tweets_secundarias": 60,
+      
+      "historico": {
+        "desde": "2025-01-01",
+        "hasta": "2025-12-31",
+        "notas": "Últimos 3 meses de datos"
+      },
+      
+      "volumen_estimado": {
+        "historico_total": 2060,
+        "diario": 103,
+        "notas": "Sin duplicados (validación por id_tweet único)"
+      }
+    },
+
+    
+    "tiktok": {
+      "enabled": true,
+      "descripcion": "TikTok - Amplificación rápida de narrativas en jóvenes",
+        
+      "modo": "hashtag",
+      "nota_modo": "hashtag es más estable que búsqueda de frase",
+        
+      "busquedas_primarias": [
+          "Chancay",
+          "megapuerto",
+          "Perú 2026",
+          "elecciones Perú",
+          "China Perú",
+          "EEUU Perú",
+          "soberanía",
+          "inversión",
+          "geopolítica"
+      ],
+      "resultados_por_primaria": 15,
+      "total_primarias": 9,
+      "total_videos_primarias": 135,
+        
+      "busquedas_secundarias": [
+          "Chancay",
+          "Perú"
+      ],
+      "resultados_por_secundaria": 5,
+      "total_videos_secundarias": 10,
+        
+      "historico": {
+        "desde": "2026-01-01",
+        "hasta": "HOY",
+        "nota": "TikTok API tiene limitaciones, obtener últimas 30-60 días"
+      },
+        
+      "volumen_estimado": {
+        "historico_total": 145,
+        "diario": 15,
+        "notas": "TikTok crece rápido pero requiere manejo especial (duetos, trending)"
+      },
+        
+      "tiktok_api": {
+        "tipo": "TikTokApi (open source, gratis, async)",
+        "instalacion": "pip install TikTokApi && python -m playwright install chromium",
+        "ms_token": "",
+        "nota_ms_token": "F12 -> Application -> Cookies -> https://www.tiktok.com -> msToken. Caduca cada 2-4 semanas."
+      }
+    },
+
+
+    "youtube": {
+      "enabled": true,
+      "descripcion": "YouTube - Amplificación de narrativas en video",
+      
+      "busquedas_primarias": [
+        "Chancay megapuerto geopolítica",
+        "China Perú 2026",
+        "EEUU Perú 2026",
+        "segunda vuelta Perú interferencia",
+        "Keiko Chancay",
+        "Sánchez Chancay",
+        "soberanía peruana",
+        "imperialismo China"
+      ],
+      "resultados_por_primaria": 20,
+      "total_primarias": 8,
+      "total_videos_primarias": 160,
+      
+      "busquedas_secundarias": [
+        "Chancay",
+        "Perú 2026"
+      ],
+      "resultados_por_secundaria": 5,
+      "total_videos_secundarias": 10,
+      
+      "historico": {
+        "desde": "2026-01-01",
+        "hasta": "HOY"
+      },
+      
+      "volumen_estimado": {
+        "historico_total": 170,
+        "diario": 8,
+        "notas": "Incluye extracción de canales únicos en raw_canales_youtube"
+      }
+    },
+
+    "noticias": {
+      "enabled": true,
+      "descripcion": "NewsAPI - Narrativas en medios tradicionales",
+      
+      "busquedas_primarias": [
+        "Chancay megapuerto geopolítica",
+        "China Perú 2026",
+        "EEUU Perú 2026",
+        "segunda vuelta Perú interferencia",
+        "Keiko Chancay",
+        "Sánchez Chancay",
+        "soberanía peruana",
+        "interferencia electoral Perú"
+      ],
+      "resultados_por_primaria": 50,
+      "total_primarias": 8,
+      "total_articulos_primarias": 400,
+      
+      "busquedas_secundarias": [
+        "Chancay",
+        "Perú elecciones"
+      ],
+      "resultados_por_secundaria": 10,
+      "total_articulos_secundarias": 20,
+      
+      "historico": {
+        "desde": "2026-01-01",
+        "hasta": "HOY"
+      },
+      
+      "pais": "pe",
+      "idioma": "es",
+      
+      "volumen_estimado": {
+        "historico_total": 420,
+        "diario": 42,
+        "notas": "Plan Developer: 100 llamadas/día (suficiente)"
+      }
+    }
+  },
+
+  "validacion": {
+    "validar_duplicados": true,
+    "metodo_duplicados": "id_unico_en_bd",
+    "capas_validacion": [
+      "Índice UNIQUE en id_tweet/id_video/id_articulo",
+      "Try-catch IntegrityError en inserción",
+      "Query de auditoría post-extracción"
+    ],
+    "reintentos_maximos": 3,
+    "espera_entre_reintentos_segundos": 5
+  },
+
+  "logging": {
+    "nivel": "INFO",
+    "archivo": "logs/extractores.log",
+    "formato": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "registro_busquedas": true,
+    "registro_duplicados": true
+  },
+
+  "base_datos": {
+    "ubicacion": "database/monitoreo.db",
+    "timeout": 30,
+    "foreign_keys": true
+  },
+
+  "planificacion_temporal": {
+    "fase_1_historico": {
+      "descripcion": "Primera ejecución - Descargar histórico de 3 meses",
+      "estimado_tweets": 2060,
+      "estimado_videos": 170,
+      "estimado_articulos": 420,
+      "total_registros": 2650,
+      "tiempo_estimado": "2-3 horas (dependiendo APIs)"
+    },
+    "fase_2_diaria": {
+      "descripcion": "Ejecución diaria - Nuevos registros del día",
+      "estimado_tweets": 103,
+      "estimado_videos": 8,
+      "estimado_articulos": 42,
+      "total_registros_diarios": 153,
+      "tiempo_estimado": "5-10 minutos",
+      "frecuencia": "Diaria (recomendado: 9 PM)"
+    },
+    "proyeccion_1_mes": {
+      "historico": 2650,
+      "diario_30_dias": 4590,
+      "total_mes": 7240,
+      "nota": "Sin duplicados"
+    }
+  },
+
+  "analisis_fimi_esperado": {
+    "detecciones": [
+      "Narrativas dominantes: ¿Chancay = inversión positiva (China) o amenaza a soberanía (EEUU)?",
+      "Coordinación temporal: Múltiples cuentas publicando sobre Chancay en horas sospechosas",
+      "Amplificación artificial: Ratio likes/comentarios anormal (indicador bots)",
+      "Actores políticos: ¿Keiko/Sánchez/JP mencionan más a China o EEUU?",
+      "Cámaras de eco: Comunidades polarizadas (solo pro-China o solo pro-EEUU)",
+      "Framing geopolítico: Asociación de palabras (¿Comunismo + China? ¿Soberanía + EEUU?)"
+    ]
+  }
+}
+

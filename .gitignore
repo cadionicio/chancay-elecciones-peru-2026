@@ -1,0 +1,34 @@
+# Entornos virtuales
+venv/
+.venv/
+
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Datos y resultados (contienen perfiles de usuarios)
+database/
+data/
+outputs/
+documento/
+logs/
+*.db
+*.bd
+*.sqlite*
+*.xlsx
+*.csv
+*.log
+muestra_*.json
+diagnostico_bd.txt
+
+# Notas internas de una version anterior, con nombres de cuentas
+scripts/mod/MOD_*.md
+
+# Historial de git anterior (contiene claves antiguas)
+_git_anterior/
